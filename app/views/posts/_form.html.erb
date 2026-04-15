@@ -1,0 +1,40 @@
+<div class="form-container">
+  <div class="form-card">
+    <%= form_with(model: post) do |form| %>
+      <% if post.errors.any? %>
+        <div class="flash flash-alert" style="margin-bottom: 2rem;">
+          <i data-lucide="alert-circle" style="width: 20px; height: 20px;"></i>
+          <div>
+            <div style="font-weight: 700;"><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</div>
+            <ul style="margin: 0.5rem 0 0 0; padding-left: 1.25rem; font-size: 0.8125rem;">
+              <% post.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="form-group">
+        <%= form.label :title, "Post Title", class: "form-label" %>
+        <%= form.text_field :title, class: "form-input", placeholder: "Enter a descriptive title for your post..." %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :body, "Content", class: "form-label" %>
+        <%= form.text_area :body, class: "form-textarea", placeholder: "Start writing your story here. Use clear paragraphs and engaging language." %>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+        <%= link_to posts_path, class: "btn btn-outline" do %>
+          <span>Cancel</span>
+        <% end %>
+        
+        <%= form.button class: "btn btn-primary" do %>
+          <i data-lucide="save" style="width: 18px; height: 18px;"></i>
+          <span><%= post.new_record? ? "Publish Post" : "Update Post" %></span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

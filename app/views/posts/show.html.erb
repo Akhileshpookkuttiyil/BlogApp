@@ -1,0 +1,39 @@
+<div style="max-width: 800px; margin: 0 auto;">
+  <div style="margin-bottom: 3rem;">
+    <%= link_to posts_path, class: "sidebar-link", style: "display: inline-flex; width: auto; margin-bottom: 2rem; padding-left: 0;" do %>
+      <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i>
+      <span>Back to Dashboard</span>
+    <% end %>
+    
+    <div style="display: flex; align-items: center; gap: 1rem; color: var(--gray-500); font-size: 0.875rem; font-weight: 500; margin-bottom: 1rem;">
+      <span style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="calendar" style="width: 14px; height: 14px;"></i> <%= @post.created_at.strftime("%B %d, %Y") %></span>
+      <span>•</span>
+      <span style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="clock" style="width: 14px; height: 14px;"></i> 5 min read</span>
+    </div>
+    
+    <h1 style="font-size: 3rem; margin-bottom: 1.5rem; line-height: 1.1;"><%= @post.title %></h1>
+    
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--gray-200); display: flex; align-items: center; justify-content: center;">
+        <i data-lucide="user" style="width: 16px; height: 16px; color: var(--gray-500);"></i>
+      </div>
+      <span style="font-weight: 600; font-size: 0.9375rem;">Editorial Team</span>
+    </div>
+  </div>
+
+  <article class="post-body">
+    <%= simple_format(@post.body) %>
+  </article>
+
+  <div class="post-footer">
+    <%= link_to edit_post_path(@post), class: "btn btn-primary" do %>
+      <i data-lucide="pencil" style="width: 18px; height: 18px;"></i>
+      <span>Edit Content</span>
+    <% end %>
+    
+    <%= button_to @post, method: :delete, data: { turbo_confirm: "Delete this post forever?" }, class: "btn btn-danger" do %>
+      <i data-lucide="trash-2" style="width: 18px; height: 18px;"></i>
+      <span>Remove Post</span>
+    <% end %>
+  </div>
+</div>

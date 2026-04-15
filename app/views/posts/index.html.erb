@@ -1,0 +1,72 @@
+<div class="mb-8">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+    <div>
+      <h1 style="margin-bottom: 0.5rem;">Content Hub</h1>
+      <p style="color: var(--gray-500); margin: 0;">Manage your blog posts and published stories.</p>
+    </div>
+  </div>
+</div>
+
+<% if @posts.any? %>
+  <%# Featured Post (Latest) %>
+  <% featured_post = @posts.first %>
+  <div class="featured-post">
+    <span class="featured-label">LATEST RELEASE</span>
+    <h2 class="featured-title"><%= featured_post.title %></h2>
+    <p class="featured-excerpt"><%= truncate(featured_post.body, length: 180) %></p>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <%= link_to featured_post, class: "btn", style: "background: #ffffff; color: var(--primary);" do %>
+        <span>Read Full Post</span>
+        <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+      <% end %>
+      <span style="font-size: 0.875rem; color: var(--gray-400);">Created <%= featured_post.created_at.strftime("%b %d, %Y") %></span>
+    </div>
+  </div>
+
+  <%# Remaining Posts List %>
+  <div style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+    <h3 style="font-size: 1rem; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.05em;">Previous Entries</h3>
+    <span style="font-size: 0.875rem; color: var(--gray-400); font-weight: 500;"><%= @posts.count %> Total Posts</span>
+  </div>
+
+  <div id="posts">
+    <% @posts.drop(1).each do |post| %>
+      <div class="post-card">
+        <div class="post-card-content">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+             <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>
+             <h4 class="post-card-title"><%= post.title %></h4>
+          </div>
+          <p class="post-card-excerpt"><%= truncate(post.body, length: 140) %></p>
+          <div class="post-card-meta">
+            <span><i data-lucide="calendar" style="width: 12px; height: 12px; vertical-align: middle;"></i> <%= post.created_at.strftime("%b %d") %></span>
+            <span>•</span>
+            <span><i data-lucide="clock" style="width: 12px; height: 12px; vertical-align: middle;"></i> 5 min read</span>
+          </div>
+        </div>
+        
+        <div class="post-card-actions">
+          <%= link_to post, class: "btn btn-outline btn-sm", title: "View Post" do %>
+            <i data-lucide="eye" style="width: 14px; height: 14px;"></i>
+          <% end %>
+          <%= link_to edit_post_path(post), class: "btn btn-outline btn-sm", title: "Edit Post" do %>
+            <i data-lucide="pencil" style="width: 14px; height: 14px;"></i>
+          <% end %>
+          <%= button_to post, method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "btn btn-danger btn-sm", title: "Delete Post" do %>
+            <i data-lucide="trash-2" style="width: 14px; height: 14px;"></i>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div style="text-align: center; padding: 5rem 2rem; background: #ffffff; border: 1px dashed var(--border); border-radius: var(--radius-lg);">
+    <i data-lucide="file-minus" style="width: 48px; height: 48px; color: var(--gray-300); margin-bottom: 1.5rem;"></i>
+    <h3 style="margin-bottom: 0.5rem;">No posts yet</h3>
+    <p style="color: var(--gray-500); margin-bottom: 2rem;">Start building your blog by creating your first post today.</p>
+    <%= link_to new_post_path, class: "btn btn-primary" do %>
+      <i data-lucide="plus"></i>
+      <span>Create First Post</span>
+    <% end %>
+  </div>
+<% end %>
