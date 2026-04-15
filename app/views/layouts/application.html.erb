@@ -1,29 +1,167 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title><%= content_for(:title) || "Blog App" %></title>
+    <title><%= content_for(:title) || "Modern Blog Dashboard" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Blog App">
-    <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      document.addEventListener("turbo:load", () => {
+        lucide.createIcons();
+      });
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
 
   <body>
-    <%= yield %>
+    <div class="app-container">
+      <%# Top Navbar %>
+      <header class="navbar">
+        <div class="navbar-inner">
+          <div class="navbar-brand">
+            <%= link_to root_path, class: "navbar-brand" do %>
+              <i data-lucide="layers" style="color: var(--accent); width: 28px; height: 28px;"></i>
+              <span>BlogKit/Admin</span>
+            <% end %>
+          </div>
+
+          <div class="navbar-search">
+            <div class="search-container">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" class="search-input" placeholder="Search posts, tags, authors...">
+            </div>
+          </div>
+
+          <div class="navbar-actions">
+            <%= link_to new_post_path, class: "btn btn-primary" do %>
+              <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i>
+              <span>New Post</span>
+            <% end %>
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--gray-200); display: flex; align-items: center; justify-content: center; color: var(--gray-500);">
+              <i data-lucide="user" style="width: 20px; height: 20px;"></i>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-layout">
+        <%# Left Sidebar %>
+        <aside class="left-sidebar">
+          <div class="nav-group">
+            <span class="nav-label">General</span>
+            <%= link_to root_path, class: "sidebar-link #{'active' if current_page?(root_path)}" do %>
+              <i data-lucide="layout-grid"></i>
+              <span>Dashboard</span>
+            <% end %>
+            <%= link_to posts_path, class: "sidebar-link #{'active' if current_page?(posts_path) && !current_page?(root_path)}" do %>
+              <i data-lucide="file-text"></i>
+              <span>All Posts</span>
+            <% end %>
+            <%= link_to new_post_path, class: "sidebar-link #{'active' if current_page?(new_post_path)}" do %>
+              <i data-lucide="pencil-line"></i>
+              <span>New Post</span>
+            <% end %>
+          </div>
+
+          <div class="nav-group">
+            <span class="nav-label">Organize</span>
+            <a href="#" class="sidebar-link">
+              <i data-lucide="tag"></i>
+              <span>Tags / Labels</span>
+            </a>
+            <a href="#" class="sidebar-link">
+              <i data-lucide="folder"></i>
+              <span>Categories</span>
+            </a>
+          </div>
+
+          <div class="nav-group" style="margin-top: auto;">
+            <a href="#" class="sidebar-link text-muted">
+              <i data-lucide="settings"></i>
+              <span>Settings</span>
+            </a>
+            <a href="#" class="sidebar-link text-muted">
+              <i data-lucide="help-circle"></i>
+              <span>Help Center</span>
+            </a>
+          </div>
+        </aside>
+
+        <%# Main Content Area %>
+        <main class="content-area">
+          <div class="flash-container">
+            <% if notice.present? %>
+              <div class="flash flash-notice">
+                <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i>
+                <%= notice %>
+              </div>
+            <% end %>
+            <% if alert.present? %>
+              <div class="flash flash-alert">
+                <i data-lucide="alert-circle" style="width: 18px; height: 18px;"></i>
+                <%= alert %>
+              </div>
+            <% end %>
+          </div>
+
+          <%= yield %>
+        </main>
+
+        <%# Right Sidebar Widget Area %>
+        <aside class="right-sidebar">
+          <div class="widget">
+            <h3 class="widget-title">
+              <i data-lucide="zap" style="width: 16px; height: 16px; color: #f59e0b;"></i>
+              Popular Posts
+            </h3>
+            <ul class="widget-list">
+              <li class="widget-item">
+                <a href="#" class="widget-item-link">Designing for Accessibility in 2024</a>
+                <span class="widget-item-meta">1.2k views • 2 days ago</span>
+              </li>
+              <li class="widget-item">
+                <a href="#" class="widget-item-link">The Future of Ruby on Rails</a>
+                <span class="widget-item-meta">850 views • 1 week ago</span>
+              </li>
+              <li class="widget-item">
+                <a href="#" class="widget-item-link">10 Tips for Writing Better Content</a>
+                <span class="widget-item-meta">640 views • 3 days ago</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="widget">
+            <h3 class="widget-title">
+              <i data-lucide="archive" style="width: 16px; height: 16px;"></i>
+              Categories
+            </h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+              <span style="padding: 0.25rem 0.625rem; background: var(--gray-100); border-radius: 100px; font-size: 0.75rem; font-weight: 600; color: var(--gray-600);">Technology</span>
+              <span style="padding: 0.25rem 0.625rem; background: var(--gray-100); border-radius: 100px; font-size: 0.75rem; font-weight: 600; color: var(--gray-600);">Design</span>
+              <span style="padding: 0.25rem 0.625rem; background: var(--gray-100); border-radius: 100px; font-size: 0.75rem; font-weight: 600; color: var(--gray-600);">Culture</span>
+              <span style="padding: 0.25rem 0.625rem; background: var(--gray-100); border-radius: 100px; font-size: 0.75rem; font-weight: 600; color: var(--gray-600);">Engineering</span>
+            </div>
+          </div>
+
+          <div class="widget" style="background: var(--primary); color: #ffffff; border: none;">
+            <h3 class="widget-title" style="color: #ffffff;">Join our Community</h3>
+            <p style="font-size: 0.875rem; color: var(--gray-400); margin-bottom: 1rem;">Get the latest updates and newsletters delivered straight to your inbox.</p>
+            <button class="btn btn-primary" style="width: 100%; background: #ffffff; color: var(--primary); justify-content: center;">Subscribe Now</button>
+          </div>
+        </aside>
+      </div>
+    </div>
   </body>
 </html>
